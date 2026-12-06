@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A-PUSH株式会社</title>
-<meta name="description" content="A-PUSH株式会社のコーポレートサイト。言語と生演奏で文化、ルーツを超えて繋がり。共創をできる社会を作っていく。スピーキング特化型英会話コーチング「A-PUSH」と「音ふらり」を運営しています。">
+<meta name="description" content="A-PUSH株式会社のコーポレートサイト。言語と生演奏で文化、ルーツを超えて繋がり。共創をできる社会を作っていく。スピーキング特化スクール「A-PUSH」、外国人社員の日本語研修「A-PUSH -Japanese Program-」、「音ふらり」を運営しています。">
 <link rel="canonical" href="https://apush.jp/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://apush.jp/">
@@ -208,7 +208,9 @@ html:not([data-show-draft="true"]) [data-draft-only] { display: none !important;
 .business { padding: var(--section-y) var(--gutter) 0; }
 .business__head { padding-bottom: clamp(40px, 5vw, 64px); }
 /* 2枚のカード：薄い灰（A-PUSH）と黒（音ふらり）の対。ロゴ・文章・ボタンの位置を2枚で揃える */
-.business__pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 28px); }
+.business__pair { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px); }
+.biz__kind { font-family: var(--font-ja); font-weight: 900; font-size: 22px; line-height: 1; letter-spacing: .04em; }
+.btn--paper { background: var(--paper); color: var(--ink); }
 .biz {
   display: grid; grid-template-rows: auto 1fr auto; gap: 40px; justify-items: start;
   padding: clamp(40px, 4.5vw, 72px);
@@ -217,8 +219,8 @@ html:not([data-show-draft="true"]) [data-draft-only] { display: none !important;
 }
 .biz--light { background: var(--mist); color: var(--ink); }
 .biz--dark { background: var(--ink-deep); color: var(--paper); }
-.biz__logo { height: 136px; display: flex; align-items: flex-end; }
-.biz__logo--oto { flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 10px; }
+.biz__logo { height: 136px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 14px; }
+.biz__logo--oto { gap: 10px; }
 .biz__wordmark { font-family: var(--font-futura); font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: .01em; }
 .biz__logo img { width: auto; }
 .biz--light .biz__logo img { height: 48px; }
@@ -226,10 +228,10 @@ html:not([data-show-draft="true"]) [data-draft-only] { display: none !important;
 .biz__lines { display: grid; gap: 6px; align-content: start; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.8; font-weight: 500; justify-self: stretch; min-width: 0; }
 .biz__lines p:first-child { font-weight: 700; }
 .biz__note { margin-top: 6px; }
+@media (max-width: 1099px) { .business__pair { grid-template-columns: 1fr; } .biz { min-height: 0; } }
 
 @media (max-width: 767px) {
-  .business__pair { grid-template-columns: 1fr; }
-  .biz { min-height: 0; gap: 28px; padding: 36px 24px; }
+  .biz { gap: 28px; padding: 36px 24px; }
   .biz__logo { height: auto; }
   .biz--light .biz__logo img { height: 38px; }
   .biz--dark .biz__logo img { height: 68px; }
@@ -389,24 +391,30 @@ select.input {
     </div>
     <div class="business__pair">
       <article class="biz biz--light" aria-labelledby="biz-apush">
-        <h3 class="biz__logo" id="biz-apush"><img src="assets/apush-logo.svg" alt="A-PUSH" width="228" height="58"></h3>
+        <h3 class="biz__logo" id="biz-apush"><img src="assets/apush-logo.svg" alt="A-PUSH" width="228" height="58"><span class="biz__kind">英語事業</span></h3>
         <div class="biz__lines">
           <p>アウトプットが足りてない、日本の英語教育を補う。</p>
-          <p>スピーキング特化型英会話コーチング。</p>
+          <p>スピーキング特化スクール。</p>
           <p>集中する、3ヶ月。</p>
         </div>
-        <a class="btn" href="english/">英会話の説明を見る<span class="btn__arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="english/">英語事業を見る<span class="btn__arrow" aria-hidden="true">→</span></a>
+      </article>
+      <article class="biz biz--light" aria-labelledby="biz-jp">
+        <h3 class="biz__logo" id="biz-jp"><img src="assets/apush-logo.svg" alt="A-PUSH" width="228" height="58"><span class="biz__kind">日本語事業</span></h3>
+        <div class="biz__lines">
+          <p>A-PUSH -Japanese Program-</p>
+          <p>外国人社員の、日本語研修。</p>
+          <p>講師がオフィスへ伺います。</p>
+        </div>
+        <!-- lp.apush.jp/jpush.html の公開後に、ボタンを足す -->
       </article>
       <article class="biz biz--dark on-dark" aria-labelledby="biz-oto">
         <h3 class="biz__logo biz__logo--oto" id="biz-oto"><img src="assets/otofurari-mark.png" alt="音ふらり" width="1200" height="783"><span class="biz__wordmark">Oto Furari</span></h3>
-        <!-- 説明3行は未確定（下書き）。確定したら下の3行を差し替え、draft-note の行を消す -->
-        <div class="biz__lines" data-draft="filled">
+        <div class="biz__lines">
           <p>生演奏の熱で、文化を楽しむ時間をつくる。</p>
-          <p>カフェやバーで、ミュージシャンのライブと食事、交流の場を。</p>
-          <p>音楽でつながる、国際交流。</p>
-          <p class="draft-note biz__note">（下書き・要確認）</p>
+          <p><span class="nw">現在無期限休止中／</span><span class="nw">別途法人開催は随時受付中</span></p>
         </div>
-        <a class="btn" href="https://otofurari.apush.jp/" target="_blank" rel="noopener">音ふらりのサイトを見る<span class="btn__arrow" aria-hidden="true">↗</span><span class="sr-only">（新しいタブで開く）</span></a>
+        <a class="btn btn--paper" href="https://otofurari.apush.jp/" target="_blank" rel="noopener">音ふらりのサイトを見る<span class="btn__arrow" aria-hidden="true">↗</span><span class="sr-only">（新しいタブで開く）</span></a>
       </article>
     </div>
   </section>
@@ -484,8 +492,9 @@ select.input {
           <label for="f-type">お問合せの種類</label>
           <select class="input" id="f-type" name="type">
             <option value="">選択してください</option>
-            <option>英会話コーチングについて</option>
-            <option>音ふらり・イベントについて</option>
+            <option>英語事業について</option>
+            <option>日本語事業（法人研修）について</option>
+            <option>音ふらり・法人開催について</option>
             <option>取材・協業について</option>
             <option>その他</option>
           </select>
